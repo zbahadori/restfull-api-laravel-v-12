@@ -1,0 +1,157 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "My Documentation",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api/admin"
+        }
+    ],
+    "paths": {
+        "/user": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Get list of users",
+                "operationId": "024c6c990c6f54ddc889c75da0388d36",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "description": "param for search",
+                        "required": false
+                    },
+                    {
+                        "name": "is_active",
+                        "in": "query",
+                        "description": "param for search",
+                        "required": false,
+                        "schema": {
+                            "$ref": "#/components/schemas/isActiveFilterSchema"
+                        }
+                    }
+                ],
+                "responses": {
+                    "403": {
+                        "description": "Unauthorized",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/403ResponseSchema"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "List of users",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "properties": {
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/UserItemSchema"
+                                                    }
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/user/{id}": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Get user info",
+                "description": "Get user info",
+                "operationId": "bc02dcbc3af0d701ade11db533c94cf0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "example": "1"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "403ResponseSchema": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "Access Denied!"
+                    }
+                },
+                "type": "object"
+            },
+            "isActiveFilterSchema": {
+                "type": "boolean",
+                "default": true,
+                "enum": [
+                    true,
+                    false
+                ]
+            },
+            "UserItemSchema": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1,
+                        "nullable": false
+                    },
+                    "full_name": {
+                        "type": "string",
+                        "example": "zahra",
+                        "nullable": false
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "sanctum": {
+                "type": "apiKey",
+                "description": "Enter token in format (Bearer <token>)",
+                "name": "Authorization",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Users"
+        }
+    ]
+}
